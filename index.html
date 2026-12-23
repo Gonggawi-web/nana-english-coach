@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173c38">
+<title>Nana English Coach</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f2eb;color:#263632;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#173c38;color:white;padding:25px 20px 30px;border-radius:0 0 28px 28px}
+header small{color:#e8c98b;letter-spacing:2px}
+header h1{font-size:29px;margin:9px 0 5px}
+header p{margin:0;color:#e1e9e5}
+main{max-width:650px;margin:auto;padding:18px}
+.card{background:white;border-radius:20px;padding:19px;margin-bottom:15px;box-shadow:0 4px 18px #243b3510}
+h2{font-size:18px;margin:0 0 14px}
+label{display:block;font-size:14px;margin:12px 0 6px;color:#65736d}
+select,input{width:100%;padding:13px;border:1px solid #d9dfd9;border-radius:11px;background:#fff;font-size:16px;color:#263632}
+button{border:0;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:600;cursor:pointer}
+.primary{background:#173c38;color:white;width:100%;margin-top:15px}
+.secondary{background:#eee9dc;color:#31443c}
+.row{display:flex;gap:9px;flex-wrap:wrap}
+.row button{flex:1}
+.tutor{background:#e9efe9;border-radius:17px;padding:18px;text-align:center}
+.avatar{width:105px;height:105px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(145deg,#d7c29a,#f5e9d1);display:grid;place-items:center;font-size:48px}
+.english{font-size:23px;font-weight:700;color:#173c38;line-height:1.4}
+.thai{color:#68766e;margin-top:8px}
+#feedback{background:#f4f5f0;border-radius:12px;padding:14px;min-height:55px;margin-top:12px;line-height:1.6}
+footer{text-align:center;color:#87918b;font-size:12px;padding:12px}
+</style>
+</head>
+<body>
+<header>
+<small>YOUR FRIENDLY AI ENGLISH TUTOR</small>
+<h1>Nana English Coach</h1>
+<p>เรียนภาษาอังกฤษอย่างเป็นธรรมชาติ ในแบบของคุณ</p>
+</header>
+<main>
+<section class="card">
+<h2>เริ่มต้นเรียนกับ Nana</h2>
+<label>ช่วงวัยของผู้เรียน</label>
+<select id="age">
+<option>ผู้ใหญ่</option><option>เด็ก</option>
+<option>วัยรุ่น</option><option>ผู้สูงอายุ</option>
+</select>
+<label>ระดับภาษาอังกฤษ</label>
+<select id="level">
+<option value="Beginner">เริ่มต้น (Beginner)</option>
+<option value="Elementary">พื้นฐาน (Elementary)</option>
+<option value="Intermediate">ปานกลาง (Intermediate)</option>
+<option value="Advanced">ระดับสูง (Advanced)</option>
+</select>
+<label>หัวข้อที่อยากฝึก</label>
+<select id="topic">
+<option value="greeting">การทักทาย (Greetings)</option>
+<option value="daily">ชีวิตประจำวัน (Daily Life)</option>
+<option value="travel">การท่องเที่ยว (Travel)</option>
+<option value="food">อาหารและร้านอาหาร (Food)</option>
+<option value="work">การทำงาน (Work)</option>
+</select>
+<label>ความเร็วเสียงของ Nana</label>
+<select id="speed">
+<option value="0.65">ช้ามาก</option>
+<option value="0.8" selected>ช้าและชัดเจน</option>
+<option value="0.95">ความเร็วปกติ</option>
+<option value="1.1">เร็วขึ้น</option>
+</select>
+<button class="primary" onclick="startLesson()">เริ่มบทเรียน</button>
+</section>
+
+<section class="card">
+<div class="tutor">
+<div class="avatar">👩🏻‍🏫</div>
+<strong>Nana</strong>
+<p style="margin:5px 0;color:#68766e">Your English Learning Friend</p>
+<div class="english" id="sentence">Hello! How are you today?</div>
+<div class="thai" id="translation">สวัสดี วันนี้คุณเป็นอย่างไรบ้าง?</div>
+</div>
+<div class="row" style="margin-top:14px">
+<button class="secondary" onclick="speak()">🔊 ฟังเสียง Nana</button>
+<button class="secondary" onclick="nextSentence()">ประโยคถัดไป →</button>
+</div>
+</section>
+
+<section class="card">
+<h2>ลองพูดหรือตอบ Nana</h2>
+<label>พิมพ์คำตอบภาษาอังกฤษ</label>
+<input id="answer" placeholder="Type your answer here...">
+<div class="row">
+<button class="primary" onclick="checkAnswer()">ส่งคำตอบ</button>
+<button class="secondary" onclick="listen()">🎙️ พูดตอบ</button>
+</div>
+<div id="feedback">Nana รอฟังคำตอบของคุณอยู่นะคะ 😊</div>
+</section>
+<footer>Nana English Coach · Learning together, step by step.</footer>
+</main>
+<script>
+const lessons={
+greeting:[
+["Hello! How are you today?","สวัสดี วันนี้คุณเป็นอย่างไรบ้าง?"],
+["What is your name?","คุณชื่ออะไร?"],
+["Nice to meet you!","ยินดีที่ได้รู้จัก!"]],
+daily:[
+["What do you usually do in the morning?","ปกติคุณทำอะไรในตอนเช้า?"],
+["I like drinking coffee.","ฉันชอบดื่มกาแฟ"],
+["What are you doing today?","วันนี้คุณกำลังทำอะไร?"]],
+travel:[
+["Where would you like to go?","คุณอยากไปที่ไหน?"],
+["I would like to visit Thailand.","ฉันอยากไปเที่ยวประเทศไทย"],
+["How can I get to the hotel?","ฉันจะไปโรงแรมได้อย่างไร?"]],
+food:[
+["May I see the menu, please?","ขอดูเมนูหน่อยได้ไหม?"],
+["I would like a cup of coffee.","ฉันขอกาแฟหนึ่งแก้ว"],
+["The food is delicious!","อาหารอร่อยมาก!"]],
+work:[
+["What do you do for a living?","คุณทำงานอะไร?"],
+["I work from home.","ฉันทำงานจากที่บ้าน"],
+["Could you help me, please?","คุณช่วยฉันหน่อยได้ไหม?"]]
+};
+let index=0,current=[];
+function startLesson(){
+current=lessons[document.getElementById("topic").value];
+index=0;showSentence();
+document.getElementById("feedback").textContent=
+"เริ่มบทเรียนแล้วค่ะ ระดับ "+document.getElementById("level").value+" พร้อมฝึกไปด้วยกันนะคะ";
+}
+function showSentence(){
+document.getElementById("sentence").textContent=current[index][0];
+document.getElementById("translation").textContent=current[index][1];
+}
+function nextSentence(){
+if(!current.length) startLesson();
+else{index=(index+1)%current.length;showSentence();}
+}
+function speak(){
+if(!("speechSynthesis" in window)){
+alert("อุปกรณ์นี้ยังไม่รองรับเสียงอ่าน");return;
+}
+speechSynthesis.cancel();
+let msg=new SpeechSynthesisUtterance(document.getElementById("sentence").textContent);
+msg.lang="en-US";
+msg.rate=Number(document.getElementById("speed").value);
+speechSynthesis.speak(msg);
+}
+function checkAnswer(){
+let answer=document.getElementById("answer").value.trim();
+let feedback=document.getElementById("feedback");
+if(!answer){feedback.textContent="ลองพิมพ์คำตอบก่อนนะคะ";return;}
+let target=document.getElementById("sentence").textContent;
+feedback.textContent="คุณตอบว่า: "+answer+
+"\nประโยคฝึก: "+target+
+"\nเก่งมากค่ะ! ลองฝึกออกเสียงและเปรียบเทียบกับประโยคตัวอย่างนะคะ";
+}
+function listen(){
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){
+document.getElementById("feedback").textContent=
+"เบราว์เซอร์นี้ไม่รองรับการรับเสียงพูด กรุณาพิมพ์คำตอบแทนค่ะ";
+return;
+}
+let rec=new SR();rec.lang="en-US";rec.interimResults=false;
+rec.onresult=e=>{
+document.getElementById("answer").value=e.results[0][0].transcript;
+checkAnswer();
+};
+rec.onerror=()=>document.getElementById("feedback").textContent=
+"รับเสียงไม่สำเร็จ ลองอีกครั้งหรือพิมพ์คำตอบได้ค่ะ";
+rec.start();
+}
+</script>
+</body>
+</html>
